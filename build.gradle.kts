@@ -14,13 +14,13 @@ repositories {
 dependencies {
     implementation("net.dv8tion:JDA:5.0.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.json:json:20250107")
+    implementation("org.json:json:20260719")
     implementation("com.github.ben-manes.caffeine:caffeine:3.2.0")
 
     implementation("ch.qos.logback:logback-classic:1.5.6")
     implementation("org.slf4j:slf4j-api:2.0.12")
 
-    runtimeOnly("org.postgresql:postgresql:42.7.5")
+    runtimeOnly("org.postgresql:postgresql:42.7.12")
 
     compileOnly("org.projectlombok:lombok:1.18.34")
     annotationProcessor("org.projectlombok:lombok:1.18.34")
