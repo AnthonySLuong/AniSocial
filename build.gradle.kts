@@ -13,7 +13,7 @@ repositories {
 
 dependencies {
     implementation("net.dv8tion:JDA:5.0.1")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.json:json:20260719")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
