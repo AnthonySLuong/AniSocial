@@ -1,6 +1,7 @@
 package org.AniSocial.commands;
 
-import net.dv8tion.jda.api.interactions.components.buttons.Button;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageEditBuilder;
 import org.AniSocial.interfaces.Command;
@@ -98,11 +99,11 @@ public class User extends Command {
             String name = this.user.getString("name");
             String siteUrl = this.user.getString("siteUrl");
 
-            msg.addActionRow(
+            msg.addComponents(ActionRow.of(
                     Button.success("add-user-" + this.slashEvent.getId(), "Add"),
                     Button.secondary("cancel-user-" + this.slashEvent.getId(), "Cancel"),
                     Button.link(siteUrl, name)
-            );
+            ));
             msg.setContent(
                     String.format("Do you want to add [%s](%s) user to <#%d>?", name, siteUrl, this.slashEvent.getChannelIdLong())
             );

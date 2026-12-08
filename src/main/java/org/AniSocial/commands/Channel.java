@@ -1,7 +1,8 @@
 package org.AniSocial.commands;
 
 import lombok.NoArgsConstructor;
-import net.dv8tion.jda.api.interactions.components.buttons.Button;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageEditBuilder;
 import org.AniSocial.interfaces.Command;
@@ -126,10 +127,10 @@ public class Channel extends Command {
                     )
             );
 
-            msg.addActionRow(
+            msg.addComponents(ActionRow.of(
                     Button.danger("remove-channel-" + this.slashEvent.getId(), "Remove"),
                     Button.secondary("cancel-channel-" + this.slashEvent.getId(), "Cancel")
-            );
+            ));
         }
 
         this.slashEvent.reply(msg.build()).queue();
