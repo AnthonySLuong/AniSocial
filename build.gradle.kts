@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    implementation("net.dv8tion:JDA:5.0.1")
+    implementation("net.dv8tion:JDA:6.7.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.json:json:20260719")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
@@ -27,7 +27,7 @@ dependencies {
 
     testCompileOnly("org.projectlombok:lombok:1.18.34")
     testAnnotationProcessor("org.projectlombok:lombok:1.18.34")
-    testImplementation(platform("org.junit:junit-bom:5.12.2"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
 }
 
