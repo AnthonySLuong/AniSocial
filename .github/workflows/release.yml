@@ -4,12 +4,15 @@ on:
   push:
     tags: [ "v*" ]
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,11 +33,46 @@ jobs:
       - name: Build
         run: ./gradlew build shadowJar --no-daemon
 
+      - name: Upload shadow jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: anisocial-jar
+          path: build/libs/*-all.jar
+          retention-days: 7
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download shadow jar
+        uses: actions/download-artifact@v5
+        with:
+          name: anisocial-jar
+          path: build/libs
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: build/libs/*-all.jar
           generate_release_notes: true
+
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Download shadow jar
+        uses: actions/download-artifact@v5
+        with:
+          name: anisocial-jar
+          path: build/libs
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -54,6 +92,7 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
 
       - name: Build and push image
         uses: docker/build-push-action@v6
