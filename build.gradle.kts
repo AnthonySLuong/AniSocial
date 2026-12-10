@@ -14,7 +14,7 @@ repositories {
 dependencies {
     implementation("net.dv8tion:JDA:6.7.0")
     // Pin Jackson (transitive via JDA) to a patched release
-    implementation(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.json:json:20260719")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
