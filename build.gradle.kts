@@ -16,7 +16,7 @@ dependencies {
     // Pin Jackson (transitive via JDA) to a patched release
     implementation(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
-    implementation("org.json:json:20260719")
+    implementation("org.json:json:20260814")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
     implementation("ch.qos.logback:logback-classic:1.6.8")
