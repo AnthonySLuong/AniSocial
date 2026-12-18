@@ -47,7 +47,7 @@ jobs:
 
       - name: Publish test summary
         if: always()
-        uses: mikepenz/action-junit-report@v5
+        uses: mikepenz/action-junit-report@v6
         with:
           report_paths: build/test-results/test/*.xml
           annotate_only: true
