@@ -12,14 +12,14 @@ repositories {
 }
 
 dependencies {
-    implementation("net.dv8tion:JDA:6.7.0")
+    implementation("net.dv8tion:JDA:6.8.0")
     // Pin Jackson (transitive via JDA) to a patched release
     implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("org.json:json:20260814")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
-    implementation("ch.qos.logback:logback-classic:1.6.8")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
     implementation("org.slf4j:slf4j-api:2.0.20")
 
     runtimeOnly("org.postgresql:postgresql:42.7.15")
